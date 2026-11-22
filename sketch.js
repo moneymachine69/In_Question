@@ -10,10 +10,10 @@ const t = textmode.create({
 // some random chars to use as bg
 //const bgchar = t.createGlyphRamp('*~-#[].$)^&/(:!+=%@?><|{};_]');
 const bgchar = t.createGlyphRamp(" .:-=+*#%@^&/");
-//const bgchar = t.createGlyphRamp(" ░▒▓█");
+const chartest = t.createGlyphRamp(" ░▒▓█");
 const radius = 7;
 
-const realchar = ["test"];
+const realchar = "test testing wow";
 // i am thinking i have two seperate "shapes" drawn, the random can be bg and a soft grey, the realchar can be what changes in the radius to mouse?
 
 t.draw(() => {
@@ -34,15 +34,28 @@ t.draw(() => {
       const value = t.noise(x, y, t.secs * 0.1); // speed of noise change
 
       // 1 under the mouse, 0 is radius cap
-      const pos = Math.hypot(x - t.mouse.x, y - t.mouse.y);
+      const pos = Math.hypot(x - t.mouse.x + 5, y - t.mouse.y + 5); // offset
       const near = Math.max(0, 1 - pos / radius);
 
+
+
       t.char(bgchar.at(value));
-      t.charColor(near  * 250, near * 250, near * 250); // changes near the mouse
+      t.charColor(15 + near  * 250, 15 + near * 250, 15 + near * 250); // changes near the mouse
+
+      
+      //t.char(chartest.at(value));
+      // t.char(realchar.at(value));
+      // t.rect(t.mouse.x, t.mouse.y, 1, 1);
+      // t.charColor(near  * 250, near * 250, near * 250); // changes near the mouse
+      
       t.push();
       t.translate(x, y);
       t.point();
       t.pop();
     }
   }
+});
+
+t.windowResized(() => {
+	t.resizeCanvas(window.innerWidth, window.innerHeight);
 });
