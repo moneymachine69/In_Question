@@ -3,7 +3,7 @@ import { textmode } from "https://cdn.jsdelivr.net/npm/textmode.js@0.18.2/+esm";
 const t = textmode.create({
   width: window.innerWidth,
   height: window.innerHeight,
-  fontSize: 20,
+  fontSize: 16,
   frameRate: 60,
 });
 
@@ -95,7 +95,7 @@ bgtext.draw(() => {
 
 
       t.char(bgchar.at(value));
-      t.charColor(20, 20, 20);
+      t.charColor(40, 40, 40);
       //t.charColor(15 + near  * 250, 15 + near * 250, 15 + near * 250); // changes near the mouse
 
       
