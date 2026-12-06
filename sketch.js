@@ -22,8 +22,8 @@ fetch("questions.json")
 
 
 // some random chars to use as bg
-//const bgchar = t.createGlyphRamp('*~-#[].$)^&/(:!+=%@?><|{};_]');
-const bgchar = t.createGlyphRamp(" .:-=+*#%@^&/");
+const bgchar = t.createGlyphRamp('*~-#[].$)^&/(:!+=%@?><|{};_]');
+//const bgchar = t.createGlyphRamp(" .:-=+*#%@^&/");
 const radius = 7;
 
 //i want to have the characters fade out instead of it being a direct relationship to the cursor, but i think that means another "time " element in the color assignment
