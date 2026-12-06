@@ -7,19 +7,37 @@ const t = textmode.create({
   frameRate: 60,
 });
 
+// read file here
+let realchar = ["test testing wow", "this is a test", "vibes"]; // fallback
+
+fetch("questions.json")
+  .then((r) => r.json())
+  .then((obj) => {
+    const list = Object.values(obj).filter((s) => typeof s === "string" && s.trim());
+    if (list.length) {
+      realchar = list;
+      charnum = 0;
+    }
+  });
+
+
 // some random chars to use as bg
 //const bgchar = t.createGlyphRamp('*~-#[].$)^&/(:!+=%@?><|{};_]');
 const bgchar = t.createGlyphRamp(" .:-=+*#%@^&/");
 const radius = 7;
 
-const realchar = ["test testing wow", "this is a test", "vibes"];
-// i am thinking i have two seperate "shapes" drawn, the random can be bg and a soft grey, the realchar can be what changes in the radius to mouse?
 //i want to have the characters fade out instead of it being a direct relationship to the cursor, but i think that means another "time " element in the color assignment
 
-const rowSpacing = 2;   // 2 = one blank row between lines, 3 = two, etc.
+const rowSpacing = 2;   
 const gap = " ";     // blank cells between sentences on a line
 const mod = (n, m) => ((n % m) + m) % m; // safe modulo for negative numbers
+let charnum = 0;
 
+t.mousePressed(() => {
+	// add in change in realchar array aka what sentence is being displayed
+	charnum = Math.floor(t.random(0, realchar.length));
+  console.log("charnum: " + charnum);
+});
 
 t.draw(() => {
   t.charColor(255, 255, 255);
@@ -29,14 +47,12 @@ t.draw(() => {
   const x0 = Math.floor(-t.grid.cols / 2);
   const y0 = Math.floor(-t.grid.rows / 2);
 
-  const step = Math.floor(t.secs); // one sec per sentence change
-
   for (let y = y0; y < y0 + t.grid.rows; y++) {
     if (Math.abs(y) % rowSpacing !== 0) continue; // blank rows between lines
 
     // ea. gets a different sentence
     const row = Math.floor(y / rowSpacing);
-    const unit = realchar[mod(row + step, realchar.length)] + gap; // adds blank cells 
+    const unit = realchar[charnum] + gap; // adds blank cells 
 
     for (let x = x0; x < x0 + t.grid.cols; x++) { 
       //+5 offsets so not on cursor itself
@@ -66,7 +82,7 @@ t.draw(() => {
 let bgtext = t.layers.add({
   opacity: 1,
   blendMode: t.BLEND_SCREEN,
-  fontSize: 20,
+  fontSize: 16,
 })
 
 bgtext.draw(() => {
