@@ -1,33 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Critical Fabrication Project</title>
     <style>
+        html {
+            height: 100%;
+        }
+
         body {
             font-family: monospace;
             background-color: black;
+            min-height: 100%;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+            cursor: none;
         }
+
         .container {
             margin: 1rem;
             padding: 5rem 5rem;
             text-align: center;
         }
 
-        .container > div {
+        .container>div {
             display: inline-block;
             padding: 3rem 3rem;
             vertical-align: middle;
         }
 
         a {
-            color: white;
+            color: rgba(255, 255, 255, 0.767);
             text-decoration: none;
+        }
+
+
+        /* Cursor Trail */
+        .cursor-trail-dot {
+            position: absolute;
+            z-index: 9999;
+
+            width: 10px;
+            height: 10px;
+
+            border-radius: 0%;
+
+            background: #ffffffbe;
+
+            pointer-events: none;
+
+            transform: translate(-50%, -50%);
+
+            box-shadow:
+                0 0 18px rgba(255, 0, 242, 0.45);
+
+            animation:
+                cursorTrailFade .60s ease-out forwards;
+        }
+
+        @keyframes cursorTrailFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) rotate(var(--rot-start)) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) rotate(var(--rot-end)) scale(.2);
+            }
         }
     </style>
 </head>
-<body>
+
+<body class="cursor-trail-area">
+
     <div class="container">
         <div>
             <a href="essay.html">⋆˚｡⋆୨୧˚ Essay ˚୨୧⋆｡˚⋆</a>
@@ -36,9 +85,60 @@
             <a href="textmode.html">დ.•*””*• Project •*””*•.დ</a>
         </div>
     </div>
+
 </body>
 
 <script>
     // script for mouse flourish hehe
+
+    const area =
+        document.querySelector('.cursor-trail-area');
+
+    if (area) {
+
+        area.addEventListener(
+            'mousemove',
+            function (event) {
+
+                const rect =
+                    area.getBoundingClientRect();
+
+                const dot =
+                    document.createElement('span');
+
+                dot.className =
+                    'cursor-trail-dot';
+
+                // random angle between 0 and 360 degrees
+                const start = Math.random() * 360;
+                const spin = (Math.random() - 0.5) * 360; // -180 to +180 degrees of spin
+                dot.style.setProperty('--rot-start', start + 'deg');
+                dot.style.setProperty('--rot-end', (start + spin) + 'deg');
+                
+                dot.style.left =
+                    event.clientX -
+                    rect.left +
+                    'px';
+
+                dot.style.top =
+                    event.clientY -
+                    rect.top +
+                    'px';
+
+                area.appendChild(dot);
+
+                setTimeout(
+                    function () {
+                        dot.remove();
+                    },
+                    550
+                );
+            }
+        );
+
+    }
+
+    //from https://getcoderipple.com/playground/?component=433
 </script>
+
 </html>

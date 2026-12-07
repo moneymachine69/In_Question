@@ -28,7 +28,7 @@ const radius = 7;
 
 //i want to have the characters fade out instead of it being a direct relationship to the cursor, but i think that means another "time " element in the color assignment
 
-const rowSpacing = 2;   
+const rowSpacing = 3;   
 const gap = " ";     // blank cells between sentences on a line
 const mod = (n, m) => ((n % m) + m) % m; // safe modulo for negative numbers
 let charnum = 0;
@@ -55,8 +55,8 @@ t.draw(() => {
     const unit = realchar[charnum] + gap; // adds blank cells 
 
     for (let x = x0; x < x0 + t.grid.cols; x++) { 
-      //+5 offsets so not on cursor itself
-      const d = Math.hypot(x - t.mouse.x + 5, (y - t.mouse.y + 5));
+      //smaller offsets bc i took away cursor
+      const d = Math.hypot(x - t.mouse.x + 1, (y - t.mouse.y + 1) * 3);
       const near = Math.max(0, 1 - d / radius);
       if (near === 0) continue; // outside the circle
 
@@ -105,21 +105,19 @@ bgtext.draw(() => {
       const value = t.noise(x, y, t.secs * 0.1); // speed of noise change
 
       // 1 under the mouse, 0 is radius cap
-      const pos = Math.hypot(x - t.mouse.x + 5, y - t.mouse.y + 5); // offset
-      const near = Math.max(0, 1 - pos / radius);
+      const d = Math.hypot(x - t.mouse.x + 1, (y - t.mouse.y + 1) * 3);
+      const near = Math.max(0, 1 - d / (radius +10));
 
 
 
       t.char(bgchar.at(value));
-      t.charColor(40, 40, 40);
-      //t.charColor(15 + near  * 250, 15 + near * 250, 15 + near * 250); // changes near the mouse
+      //t.charColor(40, 40, 40);
 
-      
-      //t.char(chartest.at(value));
-      // t.char(realchar.at(value));
-      // t.rect(t.mouse.x, t.mouse.y, 1, 1);
-      // t.charColor(near  * 250, near * 250, near * 250); // changes near the mouse
-      
+      // this is changing the color of bg text inverse to mouse
+      let proximity = 200 - near * 250;
+      t.charColor(proximity, proximity, proximity); // changes near the mouse
+
+            
       t.push();
       t.translate(x, y);
       t.point();
