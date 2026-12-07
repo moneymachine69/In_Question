@@ -29,14 +29,16 @@
         .container>div {
             display: inline-block;
             padding: 3rem 3rem;
+            margin: 3rem;
             vertical-align: middle;
         }
 
         a {
-            color: rgba(255, 255, 255, 0.767);
+            color: rgba(255, 255, 255);
+            font-size: 1rem;
             text-decoration: none;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;
         }
-
 
         /* Cursor Trail */
         .cursor-trail-dot {
@@ -79,10 +81,10 @@
 
     <div class="container">
         <div>
-            <a href="essay.html">⋆˚｡⋆୨୧˚ Essay ˚୨୧⋆｡˚⋆</a>
+            <a href="essay.html" class="bodytext">⋆˚｡⋆୨୧˚ Essay ˚୨୧⋆｡˚⋆</a>
         </div>
         <div>
-            <a href="textmode.html">დ.•*””*• Project •*””*•.დ</a>
+            <a href="textmode.html" class="bodytext">დ.•*””*• Project •*””*•.დ</a>
         </div>
     </div>
 
@@ -114,7 +116,7 @@
                 const spin = (Math.random() - 0.5) * 360; // -180 to +180 degrees of spin
                 dot.style.setProperty('--rot-start', start + 'deg');
                 dot.style.setProperty('--rot-end', (start + spin) + 'deg');
-                
+
                 dot.style.left =
                     event.clientX -
                     rect.left +
