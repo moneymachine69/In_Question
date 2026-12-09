@@ -126,6 +126,38 @@ bgtext.draw(() => {
   }
 });
 
+let didactic = t.layers.add({
+  opacity: 1,
+  fontSize: 10,
+})
+
+function drawLabel(rows) {
+	const [left, top] = [-Math.floor((didactic.grid.cols - 1) / 2), -Math.floor(didactic.grid.rows - 1) / 2];
+	const width = Math.max(...rows.map(([text]) => [...text].length))+2;
+
+	t.clear();
+	t.printAlign('left', 'top');
+	t.push();
+	t.translate(left + 2 + (width - 1) / 2, top + 2 + (rows.length + 1) / 2);
+	t.cellColor(6, 10, 22);
+	t.rect(width, rows.length + 2);
+	t.resetMatrix();
+	rows.forEach(([text, color], rowIndex) => {
+		t.charColor(color[0], color[1], color[2]);
+		t.print(text, left + 3, top + 3 + rowIndex);
+	});
+	t.pop();
+}
+
+didactic.draw(() => {
+  drawLabel([
+		['IN QUESTION', [255, 255, 255]],
+		['--------------', [161, 96, 154]],
+		['click to cycle', [255, 196, 249]],
+		['--------------', [161, 96, 154]]
+	]);
+});
+
 t.windowResized(() => {
 	t.resizeCanvas(window.innerWidth, window.innerHeight);
 });
