@@ -151,9 +151,9 @@ function drawLabel(rows) {
 
 didactic.draw(() => {
   drawLabel([
-		['IN QUESTION', [255, 255, 255]],
+		['In Question', [255, 196, 249]],
 		['--------------', [161, 96, 154]],
-		['click to cycle', [255, 196, 249]],
+		['click to cycle', [161, 96, 154]],
 		['--------------', [161, 96, 154]]
 	]);
 });
