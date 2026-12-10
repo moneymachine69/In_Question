@@ -1,12 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>In Question: Searching alt.transgendered</title>
+    <style>
+        body {
+            font-family: monospace;
+            background-color: black;
+            color: white;
+            min-height: 100%;
+            margin: 1rem;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            padding-bottom: 1rem;
+        }
+
+        a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;
+        }
+
+        .nav {
+            /* background-color :rgb(42, 42, 42); */
+            padding: .5rem;
+            position: relative;
+        }
+
+        .imgcaption {
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 45%;
+        }
+    </style>
 </head>
+
 <body>
-    <p>Evan -- We can put the essay here?</p>
-    
+    <div class="nav">
+        <a href="index.html">Go Back</a>
+    </div>
+    <h1>In Question: Searching alt.transgendered </h1>
+    <ul>
+        <!-- format this!! -->
+        <li>"For a newbie, can you say what these are?" </li>
+        <li>"Is this typical???" </li>
+        <li>">Have any of you M->F T* ever felt that?" </li>
+        <li>"Why take\non this grief?" </li>
+        <li>">Did you try it on?\"</li>
+    </ul>
+    <p>
+        Above are five of the roughly 25,500 questions we scraped from the first transgender-themed Usenet newsgroup,
+        alt.transgendered (Dame-Griff 2023, 87). alt.transgendered was founded in late 1992 to critically refuse the
+        fetishization of transgender people on Usenet and create a for-us-by-us space in which transgender people could
+        “discuss issues related to transsexuality, transvestitism, crossdressing, cultural and social problems, support
+        groups and forums, conflicts with sexuality, and just generally [come] to terms with ones [sic] self and [know]
+        that one is not alone” (Stuart 1993).
+    </p>
+    <p>
+        alt.transgendered was technically functional through early 2024 but had, in practice, been taken over by spam
+        years before. By the 2000s most users had migrated elsewhere, citing the fact that “real” messages were quickly
+        buried by spam.
+    </p>
+    <p>
+        It has not had an easy afterlife, either. The messages from alt.transgendered are digitally archived in two
+        places: via Google Groups and via the Internet Archive (Dame-Griff 2017). Unfortunately, within the last two
+        years, both spaces have had at least one major outage leading to alt.transgendered’s inaccessibility (Kahle
+        2024; Trending Desk 2026). Loss compounding upon loss.
+    </p>
+    <p>
+        We—a pair of transgender, nonbinary researchers—found ourselves curious about the affective experience of being
+        pushed out of an information space that may have been vital to users’ identity-related information practices. We
+        were curious how we might pay homage to feelings around information loss and obfuscation that likely occurred
+        during the life of the alt.transgendered newsgroup, which mirror feelings around information loss and
+        obfuscation that surface when accessing the archive digitally given the fragility of digital preservation
+        practices. In short: What does it feel like to sift through alt.transgendered, searching for answers to a
+        question you may not know where else to ask, when you know no one is left to respond? Inspired by Kadin
+        Henningsen’s critical fabrication practice, we endeavored to create a project that aims to generate these
+        affective experiences (Henningsen 2022).
+    </p>
+    <p>
+        Notably, we employ Henningsen’s critical fabrication practice less as a bibliographic method and more as a
+        computational humanist one. We entangle it with Gabi Kirilloff’s notion of “computation as context,” a
+        theoretical framework which argues that “the information produced from computational methods should be
+        understood as a type of context, rather than as an actual “reading” or interpretation” (Kirilloff 2022, 2).
+        Which is to say, our goal, here, is not to “read” or interpret alt.transgendered; instead, it is to play with
+        the echoes of the space to see what sort of additional context we can perceive.
+    </p>
+    <p>
+        “In Question: Searching alt.transgendered” is an act of research-creation (Henningsen 2022). When clicking into
+        “In Question,” the black screen is filled with white, rapidly shifting, non-alphanumeric characters. As a user
+        moves the cursor, text is revealed from behind the symbols like a flashlight revealing objects in the dark (see
+        Figure 1). It is impossible to see a whole sentence at once; the interface forces a slow interaction, requiring
+        the user to patiently move their mouse to reveal more information. And, when a user clicks the mouse, the text
+        they saw will be replaced by a new, randomly selected question from alt.transgendered. After a user clicks,
+        there is no way to go back. Once users have moved past a question, the question may never resurface; there are
+        over 25,500 possible options, so it is unlikely the same question will appear twice. As users move forward, they
+        are uncertain what they will find.
+    </p>
+    <img src="assets/Picture1.png">
+    <p class="imgcaption">
+        Figure 1. A screencap of “In Question,” illuminating a small section of text.
+    </p>
+    <p>
+        Some questions contain artefacts leftover from their Usenet formatting. These commonly include the greater-than
+        sign (“>”), newline characters (“\n”), and tab characters (“\t”), though other artefacts may surface. The
+        greater-than sign is particularly notable because it indicated quotation in Usenet—that is, that amessage
+        containing a greater-than sign was usually referencing text from another message. We discussed stripping these
+        artefacts out to create a cleaner reading experience for users, but opted, in the end, to preserve them (see
+        Figure 2). We realized that part of the experience of searching through Usenet was encountering and interpreting
+        these artefacts, particularly as a contemporary researcher accessing them.
+    </p>
+    <img src="assets/Picture2.png">
+    <p class="imgcaption">Figure 2. A screencap of In Question, illuminating a greater-than sign as an example of an
+        artefact. </p>
+
+    <p>
+        "In Question” is intentionally overwhelming to look at. Typography fills every inch of the screen in a two-dimensional grid. We briefly considered filling the screen with text taken from spam posts on alt.transgendered, but we determined that we did not want to make more space for content that was unwanted to begin with. Instead, we chose non-alphanumeric characters to fill the space as a nod towards both spam and the fragility of digital preservation. Like spam, these characters overwhelm the space in a way that obfuscates the content users are trying to read, appear randomly, and induce irritation. Like digital content held on a hard drive, characters animate and transform, like bit rot causing information decay. And, like digital preservation practices, these characters constantly shift and feel unstable.  
+    </p>
+    <p>
+        The two-dimensional grid provides some structure to the otherwise chaotic page. The intent, here, was another nod—this time, to the letterpress. As Johanna Drucker notes, “letterpress has to function within graphic options: the need for letters in a line to be the same size, for the form to be squared off evenly” (Drucker 2023, xvi). Given that the “Reading Machines” is a study in literary lineage, we wanted to challenge ourselves to work within the same constraints to connect print and digital. To that end, we selected a JavaScript package, textmode.js, that uses font size to determine the layout of the page. 
+    </p>
+    <p>
+        The goal of “In Question” is not to “visualize” the questions in alt.transgendered, but to “visceralize” them—to create a representation that can be felt emotionally as well as physically (D’Ignazio and Klein 2020). The project aims to disorient the processes of both archival research and transgender information seeking by making visible the layers of obfuscation and loss that are often implicit when engaging with (digital) archival materials. These senses of loss, haunting, disorientation, and desire are felt materially through the interface of “In Question,” through the futile act of clicking, and through the (dis)connection with trans histories and communities.
+    </p>
+
+    <div>
+        <h1>References</h1>
+        <p>
+            “alt.transgendered,” <i>Queer Digital History Project</i>, accessed December 9, 2026,
+            https://queerdigital.com/items/show/30.
+        </p>
+
+        <p>
+            D’Ignazio, Catherine, and Lauren Klein. 2020. “On Rational, Scientific, Objective Viewpoints from Mythical,
+            Imaginary, Impossible Standpoints.” In <i>Data Feminism</i>. MIT Press.
+            https://data-feminism.mitpress.mit.edu/pub/5evfe9yd/release/5.
+        </p>
+        <p>
+            Dame-Griff, Avery. 2017. “Transgender Usenet Research Guide.” Digital Transgender Archive.
+            https://www.digitaltransgenderarchive.net/files/8w32r587b.
+        </p>
+        <p> Dame-Griff, Avery. 2023. <i>The Two Revolutions: A History of the Transgender Internet</i>. Queer / Trans /
+            Digital
+            1. NYU Press.
+        </p>
+        <p>
+            Drucker, Johanna. 2023. “Letterpress Aesthetics.” In <i>Letterpress Printing : Past, Present, Future</i>,
+            edited by
+            Caroline Archer-Parré, Malcolm Dick, John Hinks, and James Mussell, vol. 4. Printing History and Culture.
+            Peter Lang, Ltd. https://ebookcentral.proquest.com/lib/uiuc/reader.action?c=UERG&docID=30462556&ppg=15.
+        </p>
+        <p>
+            Henningsen, Kadin. 2022. “Making Mary Ann Waters Is a Free Black Woman: Critical Fabrication as
+            Bibliographic Method.” <i>Criticism</i> 64 (3): 559–69. https://doi.org/10.1353/crt.2022.a899737.
+        </p>
+        <p>
+            Kahle, Brewster. 2024. “Learning from Cyberattacks.” <i>Internet Archive Blogs</i>, November 14.
+            https://blog.archive.org/2024/11/14/learning-from-cyberattacks/.
+        </p>
+        <p>
+            Kirilloff, Gabi. 2022. “Computation as Context: New Approaches to the Close/Distant Reading Debate.”
+            <i>College
+                Literature</i> 49 (1): 1–25. https://doi.org/10.1353/lit.2022.0000.
+        </p>
+        <p>
+            Stuart, Bill. 1993. “Alt.Transgendered FAQ [1/3].” <i></i>Alt.Transgendered</i>, December 23.
+            https://groups.google.com/g/alt.transgendered/c/k64jqMh7zSs/m/IIEAEo2Sb_oJ.
+
+        </p>
+        <p>
+            Trending Desk. 2026. “Google down? Thousands Report ‘Server Error’ as Search Stops Working; Check the Outage
+            Reason Here.” <i>The Economic Times</i>, May 12.
+            https://economictimes.indiatimes.com/news/new-updates/google-down-thousands-report-server-error-as-search-stops-working/articleshow/131029214.cms?from=mdr.
+        </p>
+    </div>
+
 </body>
+
 </html>
